@@ -19,7 +19,7 @@ The Microsoft Quantum Development Kit (QDK) supports multiple quantum programmin
 
 ## Language support in the QDK extension for VS Code
 
-The [QDK extension for VS Code](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode) directly supports development in the Q# and OpenQASM quantum programming languages. When you open a Q# `.qs` file or OpenQASM `.qasm` file in VS Code, you can use QDK features such as resource estimation, circuit visualization, and job submission to Azure Quantum provider targets. You can also use VS Code features such as code completion, IntelliSense, and debugging.
+The [QDK extension for VS Code](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode) directly supports development in the Q# and OpenQASM quantum programming languages. When you open a Q# `.qs` file or OpenQASM `.qasm` file in VS Code, you can use QDK features such as resource estimation, circuit visualization, and job submission to Azure Quantum provider targets. You can also use VS Code features such as code completion, IntelliSense, and debugging. For Q# syntax and language rules, see [Q# language reference](xref:microsoft.quantum.overview.qsharp-language-reference).
 
 The QDK extension also provides syntax highlighting for Stim `.stim` files. To compile and simulate Stim circuits, use the `qdk.stim` module in the QDK Python package.
 

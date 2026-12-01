@@ -237,25 +237,7 @@
       - name: Introduction to hybrid QC
         href: hybrid-computing-overview.md
       - name: Run hybrid QC jobs
-        href: hybrid-computing-integrated.md
-  - name: The Q# programming language
-    items:
-    - name: Introduction to Q#
-      href: qsharp-overview.md
-    - name: How-to guides for Q#
-      items:
-      - name: Create your first Q# program
-        href: qsharp-quickstart.md
-      - name: Ways to run Q# programs
-        href: qsharp-ways-to-work.md
-      - name: Work with Q# projects
-        href: how-to-work-with-qsharp-projects.md
-      - name: How to use Q# callables in Python
-        href: how-to-use-qsharp-callables-python.md
-      - name: Visualize Q# circuit diagrams
-        href: how-to-visualize-circuits.md
-    - name: Language reference for Q#
-      href: user-guide/language/toc.yml
+        href: hybrid-computing-integrated.md  
   - name: Tutorials for the QDK and Q#
     items: 
     - name: Quantum random number generator
@@ -266,6 +248,28 @@
       href: tutorial-qdk-grovers-search.md
     - name: Quantum Fourier Transform
       href: tutorial-qdk-qubit-level-program.md
+- name: The Q# programming language
+  items:
+  - name: Introduction to Q#
+    href: qsharp-overview.md
+  - name: How-to guides for Q#
+    items:
+    - name: Create your first Q# program
+      href: qsharp-quickstart.md
+    - name: Ways to run Q# programs
+      href: qsharp-ways-to-work.md
+    - name: Work with Q# projects
+      href: how-to-work-with-qsharp-projects.md
+    - name: How to use Q# callables in Python
+      href: how-to-use-qsharp-callables-python.md
+    - name: Visualize Q# circuit diagrams
+      href: how-to-visualize-circuits.md
+  - name: Q# language reference
+    items:
+    - name: Q# language reference overview
+      href: qsharp-language-reference.md
+    - name: Language reference
+      href: user-guide/language/toc.yml
 - name: Concepts in quantum computing
   items:
   - name: Vectors and matrices
