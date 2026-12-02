@@ -16,7 +16,7 @@ uid: microsoft.quantum.qsharp-overview
 
 👉 **[Learn more about the Microsoft Quantum platform](https://quantum.microsoft.com/en-us/solutions/microsoft-quantum-platform)**
 
-Q# is a high-level, [open-source](https://github.com/microsoft/qdk) programming language developed by Microsoft for writing quantum programs. Q# is included in the Microsoft Quantum Development Kit (QDK). For more information, see [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview).
+Q# is a high-level, [open-source](https://github.com/microsoft/qdk) programming language developed by Microsoft for writing quantum programs. Q# is included in the Microsoft Quantum Development Kit (QDK). For more information, see [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview). For syntax and language rules, see [Q# language reference](xref:microsoft.quantum.overview.qsharp-language-reference).
 
 As a quantum programming language, Q# meets the following requirements for language, compiler, and runtime:
 
