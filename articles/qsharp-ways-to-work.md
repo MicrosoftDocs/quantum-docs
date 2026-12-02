@@ -103,3 +103,4 @@ To learn and explore the Q# programming language, use the following resources:
 - [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview)
 - [Quickstart: Create your first Q# program](xref:microsoft.quantum.qsharp-quickstart)
 - [Reference: QDK extension for Visual Studio Code](xref:microsoft.quantum.reference.vscode)
+- [Q# language reference](xref:microsoft.quantum.overview.qsharp-language-reference)
