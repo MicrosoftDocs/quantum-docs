@@ -82,9 +82,6 @@ Run `az login` again when the session expires or when you want to use a differen
     workspace = Workspace(resource_id="") # Add your resource ID
     ```
 
-    > [!NOTE]
-    > Y
-
 1. Verify the connection and view the targets available in the workspace.
 
     ```python
