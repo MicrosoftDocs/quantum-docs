@@ -46,7 +46,7 @@ when submitting programs to run through the Azure Quantum service, the QDK tries
 
 ### Base QIR profile
 
-The base QIR target profile is the most restrictive one. Use the base profile for simpler programs that don't use classical programming structures like branches and loops. If your quantum hardware target can't perform mid-circuit measurements, then you probably need to use the base profile.
+The base QIR target profile is the most restrictive one. Use the base profile for simpler programs that don't use classical programming structures like branches and loops. If your quantum hardware target can't perform mid-circuit measurements, use the base profile.
 
 The following Azure Quantum targets can run programs that use the base QIR profile.
 
