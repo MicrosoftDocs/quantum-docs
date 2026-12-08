@@ -45,6 +45,16 @@ Even with Base, the compiler can do integer and floating-point calculations, cho
 
 ### Azure Quantum provider support
 
+### Base QIR profile
+
+The base QIR target profile is the most restrictive one. Use the base profile for simpler programs that don't use classical programming structures like branches and loops. If your quantum hardware target can't perform mid-circuit measurements, use the base profile.
+
+The following Azure Quantum targets can run programs that use the base QIR profile.
+
+| Provider | Simulator         | QPU             |
+|----------|-------------------|-----------------|
+| IonQ     | `ionq.simulator`  | `ionq.qpu.*`    |
+| Rigetti  | `rigetti.sim.*`   | `rigetti.qpu.*` |
 The following table lists the QIR target profiles supported by Azure Quantum providers. Quantinuum's Adaptive RI targets also support Base programs. See the provider articles for target IDs and availability.
 
 | Provider                                                           | Supported QIR target profiles               |
