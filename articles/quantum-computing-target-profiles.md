@@ -1,98 +1,74 @@
 ---
 author: azure-quantum-content
 description: This article provides an overview of the QIR target profiles in the QDK.
-ms.date: 06/30/2026
+ms.date: 12/07/2026
 ms.author: quantumdocwriters
 ms.service: azure-quantum
 ms.subservice: core
 ms.topic: how-to
-no-loc: ["QDK", "Microsoft", "Quantum Development Kit", "Azure Quantum", "QIR", "Base", "Adaptive RI", "Adaptive RIF", "Adaptive", "Unrestricted"]
+no-loc: ["QDK", "Microsoft", "Quantum Development Kit", "Azure Quantum", "QIR", "Base", "Adaptive RI", "Adaptive RIF", "Adaptive", "Unrestricted", "OpenQASM", "Qiskit", "Pasqal", "Pulser"]
 title: Azure Quantum QIR target profiles in the QDK 
 uid: microsoft.quantum.target-profiles
 # Customer intent: As a quantum developer, I want to learn about QIR target profiles in the QDK and how to choose the correct target profile for my program and quantum hardware.
 ---
 
-# Azure Quantum QIR target profiles in the QDK
+# QIR target profiles in the QDK
 
-Quantum computing is still an emerging technology. Not all quantum hardware can run all quantum programs. For example, only certain hardware can perform mid circuit measurements, which is required to run programs with conditional branches based on qubit measurement results.
+Quantum computing is still an emerging technology. Not all quantum hardware can run all quantum programs. For example, only certain hardware can do mid-circuit measurements, which are required to run programs with conditional branches based on qubit measurement results.
 
-When you submit a program to run on Azure Quantum, your program is converted to quantum intermediate representation (QIR) format. QIR doesn't depend on the programming language or type of quantum hardware that your program runs on. The Microsoft Quantum Development Kit (QDK) supports several QIR target profiles for different hardware capabilities.
+The Microsoft Quantum Development Kit (QDK) supports several QIR target profiles for different hardware capabilities. When you submit a program to run on Azure Quantum, the QDK converts your program to quantum intermediate representation (QIR) format. QIR doesn't depend on your programming language or on the type of quantum hardware that runs your program.
 
 For more information about QIR, see [Quantum intermediate representation](xref:microsoft.quantum.concepts.qir).
 
-## Overview of target profiles
+## Choose a target profile
 
-Azure Quantum and the QDK support several QIR target profiles. The type of target profile that you choose determines which of the following programming constructs your program can use.
+Azure Quantum and the QDK support several QIR target profiles. Your target profile determines which of these operations can depend on qubit measurement results while the quantum program runs:
 
-- Conditional branches with `if` statements based on qubit measurement results
-- Arithmetic operations on floating point numbers computed from qubit measurement results
-- Fixed and unbounded loops based on qubit measurement results
+- Conditional branches with `if` statements
+- Integer calculations
+- Floating-point calculations
+- Fixed and unbounded loops
 
-The following table lists all the QIR target profiles in the QDK and the programming constructs that the target profiles support, in order from most to least restrictive.
+Compiling to QIR turns your code into instructions for a quantum target. Any profile supports calculations, branches, and loops if the compiler, not the target, can do the calculations and make the decisions. The target profile determines which calculations and decisions can happen on the target while the quantum program runs.
 
-| QIR target profile | Conditional branches | Floating point operations | Loops |
-|--------------------|----------------------|---------------------------|-------|
-| Base               | ❌                   | ❌                        | ❌    |
-| Adaptive RI        | ✅                   | ❌                        | ❌    |
-| Adaptive RIF       | ✅                   | ✅                        | ❌    |
-| Adaptive           | ✅                   | ✅                        | ✅    |
-| Unrestricted       | ✅                   | ✅                        | ✅    |
+The following table compares the QDK target profiles, from most to least restrictive. The columns show support for branches, calculations, and loops that depend on qubit measurement results.
 
-## Set target profiles in the QDK
+| Target profile | Conditional branches | Integer calculations | Floating-point calculations | Loops |
+|----------------|----------------------|----------------------|-----------------------------|-------|
+| Base           | No                   | No                   | No                          | No    |
+| Adaptive RI    | Yes                  | Yes                  | No                          | No    |
+| Adaptive RIF   | Yes                  | Yes                  | Yes                         | No    |
+| Adaptive       | Yes                  | Yes                  | Yes                         | Yes   |
+| Unrestricted   | Yes                  | Yes                  | Yes                         | Yes   |
 
-To run a program on the QDK simulators or Azure Quantum target, you need to set a QIR target profile. If you don't manually set a target profile, the QDK tries to automatically set the appropriate profile for the chosen target.
+Even with Base, the compiler can do integer and floating-point calculations, choose branches, and expand loops before the quantum program runs.
 
-when submitting programs to run through the Azure Quantum service, the QDK tries to automatically select the appropriate profile for the chosen execution target.
+### Azure Quantum provider support
+
+The following table lists the QIR target profiles supported by Azure Quantum providers. Quantinuum's Adaptive RI targets also support Base programs. See the provider articles for target IDs and availability.
+
+| Provider                                                           | Supported QIR target profiles               |
+|--------------------------------------------------------------------|---------------------------------------------|
+| [IonQ provider](xref:microsoft.quantum.providers.ionq)             | Base                                        |
+| [Quantinuum provider](xref:microsoft.quantum.providers.quantinuum) | Base, Adaptive RI                           |
+| [Rigetti provider](xref:microsoft.quantum.providers.rigetti)       | Base                                        |
+| [Pasqal provider](xref:microsoft.quantum.providers.pasqal)         | Not applicable. Pasqal uses Pulser instead of QIR. |
+
+Make sure your program also meets the selected target's gate and output requirements.
+
+## Target profile details
+
+The following sections explain what each profile supports.
 
 ### Base QIR profile
 
-The base QIR target profile is the most restrictive one. Use the base profile for simpler programs that don't use classical programming structures like branches and loops. If your quantum hardware target can't perform mid-circuit measurements, then you probably need to use the base profile.
+The Base QIR target profile is the most restrictive profile. The Base profile doesn't support branches or loops that depend on qubit measurement results. For example, your program can repeat a gate a fixed number of times, but it can't use a measurement result to decide which gate to apply or when to stop a loop. If your quantum hardware target can't perform mid-circuit measurements, then you probably need to use the base profile.
 
-The following Azure Quantum targets can run programs that use the base QIR profile.
+#### Limitations on Q# programs with the Base profile
 
-| Provider | Simulator         | QPU             |
-|----------|-------------------|-----------------|
-| IonQ     | `ionq.simulator`  | `ionq.qpu.*`    |
-| Rigetti  | `rigetti.sim.*`   | `rigetti.qpu.*` |
+The Base target profile runs many kinds of Q# programs. The main constraint is that Q# programs can't do logical comparisons with `Result` type values from measurement operations.
 
-To learn more about these Azure Quantum providers, see [IonQ provider](xref:microsoft.quantum.providers.ionq) and [Rigetti provider](xref:microsoft.quantum.providers.rigetti).
-
-#### Set the base profile
-
-To set the base QIR target profile in the QDK extension for Visual Studio Code (VS Code), choose one of the following options.
-
-- If you set up a Q# project, then add the following command to your project's `qsharp.json` file.
-
-  ```json
-  {
-    "targetProfile": "base"
-  }
-  ```
-
-- If you're working in a `.qs` file that isn't part of a Q# project, then set the target profile directly in your Q# code. To do so, add `@EntryPoint(Base)` on the line before the entrypoint operation in your program.
-
-    ```qsharp
-    @EntryPoint(Base)
-    operation Main() : Unit {
-
-    ...
-
-    }
-    ```
-
-To set the base target profile in the QDK Python package, run the following code.
-
-  ```python
-  from qdk import init, TargetProfile
-
-  init(target_profile=TargetProfile.Base) 
-  ```
-
-#### Limitations on Q# programs with base profile
-
-The base target profile can run a wide variety of Q# programs. The main constraint is that Q# programs can't perform logical comparisons with `Result` type values from measurement operations.
-
-For example, you can't run the following `FlipQubitOnZero` operation on a base target because the program contains an `if` statement that uses a measurement result.
+For example, you can't run the following `FlipQubitOnZero` operation on a Base target because the program has an `if` statement that uses a measurement result.
 
 ```qsharp
     @EntryPoint(Base)
@@ -106,66 +82,27 @@ For example, you can't run the following `FlipQubitOnZero` operation on a base t
 
 ### Adaptive RI QIR profile
 
-The adaptive RI target profile can run a wider variety of programs than the base profile, but still has some limitations. Adaptive RI targets support programs that use mid-circuit measurements in conditional `if` statements. If your quantum hardware can perform mid-circuit measurements and your program uses `if` statements based on measurement results, then you probably need to use the adaptive RI profile.
+The Adaptive RI profile supports branches and integer calculations that depend on qubit measurement results. For example, your program can use a measurement result to decide whether to apply a gate or to update an integer counter.
 
-For example, the following Q# program can run on an adaptive RI target.
+The following Q# program runs on an Adaptive RI target.
 
 ```qsharp
 @EntryPoint(Adaptive_RI)
-operation MeasureQubit(q : Qubit) : Result { 
-    return M(q); 
-}
-
-operation SetToZero(q : Qubit) : Unit {
-     if MeasureQubit(q) == One { X(q); }
+operation Main() : Result {
+    use q = Qubit();
+    H(q);
+    if M(q) == One {
+        X(q);
+    }
+    return M(q);
 }
 ```
 
-The following Azure Quantum targets can run programs that use the adaptive RI target profile.
-
-| Provider   | Simulator              | QPU                   |
-|------------|------------------------|-----------------------|
-| Quantinuum | `quantinuum.sim.h2-1e` | `quantinuum.qpu.h2-1` |
-| Quantinuum | `quantinuum.sim.h2-2e` | `quantinuum.qpu.h2-2` |
-
-For more information on Quantinuum in Azure Quantum, see [Quantinuum provider](xref:microsoft.quantum.providers.quantinuum).
-
-#### Set the adaptive RI profile
-
-To set the adaptive RI QIR target profile in the QDK extension for VS Code, choose one of the following options.
-
-- If you set up a Q# project, then add the following command to your project's `qsharp.json` file:
-
-  ```json
-  {
-    "targetProfile": "adaptive_ri"
-  }
-  ```
-
-- If you're working in a `.qs` file that isn't part of a Q# project, then set the target profile directly in your Q# code. To do so, add `@EntryPoint(Adaptive_RI)` on the line before the entrypoint operation in your program.
-
-    ```qsharp
-    @EntryPoint(Adaptive_RI)
-    operation Main() : Unit {
-
-    ...
-
-    }
-    ```
-
-To set the adaptive RI target profile in the QDK Python package, run the following code.
-
-  ```python
-  from qdk import init, TargetProfile
-
-  init(target_profile=TargetProfile.Adaptive_RI)
-  ```
-
 ### Adaptive RIF QIR profile
 
-The adaptive RIF target profile has the same capabilities as the adaptive RI profile, but also supports programs that contain floating point arithmetic operations. If your quantum hardware can perform mid-circuit measurements, and your program uses `if` statements and floating point numbers computed from measurement results, then you probably need to use the adaptive RIF profile.
+The Adaptive RIF profile supports everything in Adaptive RI, plus floating-point calculations that depend on qubit measurement results.
 
-For example, the following Q# program can run on an adaptive RIF target.
+For example, the following Q# program runs on an Adaptive RIF target.
 
 ```qsharp
 @EntryPoint(Adaptive_RIF)
@@ -181,107 +118,136 @@ operation DynamicFloat() : Double {
 }
 ```
 
-Azure Quantum doesn't have adaptive RIF targets at this time, but you can run programs for adaptive RIF targets on the local QDK simulators. For more information on simulators in the QDK, see [Overview of quantum simulators in the QDK](xref:microsoft.quantum.overview.qdk-simulators).
-
-#### Set the adaptive RIF profile
-
-To set the adaptive RIF QIR target profile in the QDK extension for VS Code, choose one of the following options.
-
-- If you set up a Q# project, then add the following command to your project's `qsharp.json` file:
-
-  ```json
-  {
-    "targetProfile": "adaptive_rif"
-  }
-  ```
-
-- If you're working in a `.qs` file that isn't part of a Q# project, then set the target profile directly in your Q# code. To do so, add `@EntryPoint(Adaptive_RIF)` on the line before the entrypoint operation in your program.
-
-    ```qsharp
-    @EntryPoint(Adaptive_RIF)
-    operation Main() : Unit {
-
-    ...
-
-    }
-    ```
-
-To set the adaptive RIF target profile in the QDK Python package, run the following code.
-
-  ```python
-  from qdk import init, TargetProfile
-
-  init(target_profile=TargetProfile.Adaptive_RIF) 
-  ```
+Azure Quantum doesn't have Adaptive RIF targets yet, but you can run Adaptive RIF programs on the local QDK simulators. For more information on simulators in the QDK, see [Overview of quantum simulators in the QDK](xref:microsoft.quantum.overview.qdk-simulators).
 
 ### Adaptive QIR profile
 
-The adaptive target profile has the same capabilities as the adaptive RIF profile, but also supports programs that use loops based on measurement results. Adaptive programs can use loops with a set number of iterations, and repeat-until-success (RUS) loops.
+The Adaptive target profile has the same capabilities as the Adaptive RIF profile and also supports programs that use loops based on measurement results. Adaptive programs can use loops with a set number of iterations and repeat-until-success (RUS) loops.
 
-Azure Quantum doesn't have adaptive targets at this time, but you can run programs for adaptive targets on the local QDK simulators. For more information on simulators in the QDK, see [Overview of quantum simulators in the QDK](xref:microsoft.quantum.overview.qdk-simulators).
+Azure Quantum doesn't have Adaptive targets yet, but you can run Adaptive programs on the local QDK simulators. For more information on simulators in the QDK, see [Overview of quantum simulators in the QDK](xref:microsoft.quantum.overview.qdk-simulators).
 
-#### Set the adaptive profile
+### Unrestricted profile
 
-To set the adaptive QIR target profile in the QDK extension for VS Code, choose one of the following options.
+The Unrestricted profile supports local Q# and OpenQASM simulation, and Qiskit programs that use the QDK's Q# simulator backend. It doesn't support QIR generation. If your workflow compiles a program to QIR, choose a different profile, even for local simulation.
 
-- If you set up a Q# project, then add the following command to your project's `qsharp.json` file:
+## Set a target profile in the QDK
 
-  ```json
-  {
-    "targetProfile": "adaptive"
-  }
-  ```
+Before you compile a quantum program to QIR, choose a profile that your target supports. The way you set the profile depends on your quantum language or framework.
 
-- If you're working in a `.qs` file that isn't part of a Q# project, then set the target profile directly in your Q# code. To do so, add `@EntryPoint(Adaptive)` on the line before the entrypoint operation in your program.
+When you submit a Q# or OpenQASM program with the QDK extension for Visual Studio Code (VS Code), the extension uses the selected target's profile if your program doesn't specify one.
 
-    ```qsharp
-    @EntryPoint(Adaptive)
-    operation Main() : Unit {
+The following table lists the values for Q# project settings, Q# attributes, OpenQASM profile declarations, and Python APIs.
 
-    ...
+| Target profile | Q# project value | Q# and OpenQASM value | Python value                 |
+|----------------|------------------|-----------------------|------------------------------|
+| Base           | `"base"`         | `Base`                | `TargetProfile.Base`         |
+| Adaptive RI    | `"adaptive_ri"`  | `Adaptive_RI`         | `TargetProfile.Adaptive_RI`  |
+| Adaptive RIF   | `"adaptive_rif"` | `Adaptive_RIF`        | `TargetProfile.Adaptive_RIF` |
+| Adaptive       | `"adaptive"`     | `Adaptive`            | `TargetProfile.Adaptive`     |
+| Unrestricted   | `"unrestricted"` | `Unrestricted`        | `TargetProfile.Unrestricted` |
 
-    }
-    ```
+Select the tab for your quantum language or framework. Some QDK integrations choose a profile internally instead of exposing a setting.
 
-To set the adaptive target profile in the QDK Python package, run the following code.
+### [Q#](#tab/qsharp)
 
-  ```python
-  from qdk import init, TargetProfile
+When you run Q# programs locally, the QDK uses the Unrestricted profile by default. Use one of the following methods to set a different profile.
 
-  init(target_profile=TargetProfile.Adaptive) 
-  ```
+#### Q# project in VS Code
 
-### Unrestricted QIR profile
+In the QDK extension for VS Code, set the `targetProfile` property in your project's `qsharp.json` file. This example sets the Base profile.
 
-The unrestricted target profile can run all quantum programs. No current quantum target supports unrestricted QIR, but you can use the unrestricted profile to run complex programs on the QDK simulators for quantum development.
+```json
+{
+  "targetProfile": "base"
+}
+```
 
-### Set the unrestricted profile
+To use a different profile, replace `"base"` with its Q# project value from the table. Keep any other properties in your project's manifest.
 
-To set the unrestricted QIR target profile in the QDK extension for VS Code, choose one of the following options.
+#### Standalone Q# file in VS Code
 
-- If you set up a Q# project, then add the following command to your project's `qsharp.json` file:
+If your `.qs` file isn't part of a Q# project, set the profile with the `@EntryPoint` attribute in the QDK extension for VS Code. Place the attribute before the entry point operation. This example sets the Base profile.
 
-  ```json
-  {
-    "targetProfile": "unrestricted"
-  }
-  ```
+```qsharp
+@EntryPoint(Base)
+operation Main() : Result {
+    use q = Qubit();
+    H(q);
+    return M(q);
+}
+```
 
-- If you're working in a `.qs` file that isn't part of a Q# project, then set the target profile directly in your Q# code. To do so, add `@EntryPoint(Unrestricted)` on the line before the entrypoint operation in your program.
+To use a different profile, replace `Base` with its Q# and OpenQASM value from the table.
 
-    ```qsharp
-    @EntryPoint(Unrestricted)
-    operation Main() : Unit {
+#### Q# from Python
 
-    ...
+Call the `init` function with the `target_profile` argument. This example sets the Base profile.
 
-    }
-    ```
+```python
+from qdk import init, TargetProfile
 
-To set the unrestricted target profile in the QDK Python package, run the following code.
+init(target_profile=TargetProfile.Base)
+```
 
-  ```python
-  from qdk import init, TargetProfile
+To use a different profile, replace `TargetProfile.Base` with its Python value from the table.
 
-  init(target_profile=TargetProfile.Unrestricted) 
-  ```
+To get the profile from an Azure Quantum target name, pass the target name to the `init` function's `target_name` argument instead. The `target_name` argument recognizes target names from IonQ, Rigetti, and Quantinuum.
+
+### [OpenQASM](#tab/openqasm)
+
+Set the profile in your OpenQASM source code or pass it to the QDK's OpenQASM compiler from Python.
+
+#### OpenQASM source in VS Code
+
+Add the QDK-specific `#pragma qdk.qir.profile` declaration to your OpenQASM file. This example sets the Base profile.
+
+```qasm
+OPENQASM 3.0;
+include "stdgates.inc";
+#pragma qdk.qir.profile Base
+qubit q;
+bit result;
+h q;
+result = measure q;
+```
+
+To use a different profile, replace `Base` in the declaration with its Q# and OpenQASM value from the table.
+
+#### OpenQASM from Python
+
+Pass the profile to the `compile` function with the `target_profile` argument. This example compiles an OpenQASM program to QIR with the Base profile.
+
+```python
+from qdk import TargetProfile
+from qdk.openqasm import compile
+
+source = """
+OPENQASM 3.0;
+include "stdgates.inc";
+qubit q;
+bit result;
+h q;
+result = measure q;
+"""
+
+program = compile(source, target_profile=TargetProfile.Base)
+```
+
+To use a different profile, replace `TargetProfile.Base` with its Python value from the table. To generate QIR, use a profile other than Unrestricted.
+
+### [Qiskit](#tab/qiskit)
+
+Set the profile on the QDK backend that you use with Qiskit. To use this approach, install the QDK Python package with the `qiskit` extra.
+
+Pass the `target_profile` argument when you create the backend. This example sets the Base profile on the QDK's Q# simulator backend.
+
+```python
+from qdk import TargetProfile
+from qdk.qiskit import QSharpBackend
+
+backend = QSharpBackend(target_profile=TargetProfile.Base)
+```
+
+To use a different profile, replace `TargetProfile.Base` with its Python value from the table. The Q# simulator backend uses Unrestricted by default, so select a different profile before you generate QIR.
+
+---
