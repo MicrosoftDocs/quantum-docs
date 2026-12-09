@@ -38,7 +38,7 @@ To use the Bloch sphere visualizer in Python with Jupyter Notebook, install the 
     pip install --upgrade "qdk[jupyter]"
     ```
 
-For complete QDK setup instructions, see [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview).
+For complete QDK setup instructions, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 ## Open the Bloch sphere visualizer
 

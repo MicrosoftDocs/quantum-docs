@@ -36,7 +36,7 @@ In this tutorial, you learn how to:
 To develop and run the code sample in your local development environment, install the following tools:
 
 - The latest version of [Visual Studio Code (VS Code)](https://code.visualstudio.com/download), or open [VS Code for the Web](https://vscode.dev/quantum).
-- The latest version of the [Microsoft Quantum Development Kit (QDK) extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). For installation details, see [Set up the QDK](xref:microsoft.quantum.install-qdk.overview).
+- The latest version of the [Microsoft Quantum Development Kit (QDK) extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). For installation details, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 ## Create a new Q# file
 

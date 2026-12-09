@@ -42,7 +42,7 @@ The option that you choose depends on your coding experience, quantum knowledge,
 
 You don't need an Azure account to use the QDK in VS Code, but you do need an Azure account to submit jobs to Azure Quantum with the QDK. You can use the QDK to connect to your Azure Quantum workspace from VS Code and run Q\# programs on the quantum computers and simulators from different Azure Quantum providers. For more information, see [How to submit Q# programs with Visual Studio Code](xref:microsoft.quantum.submit-jobs).
 
-To get started with the QDK extension in VS Code, see [Set up the QDK](xref:microsoft.quantum.install-qdk.overview).
+To get started with the QDK extension in VS Code, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 > [!NOTE]
 > The QDK extension is also available in [VS Code for the Web](https://vscode.dev/quantum), which provides the same Azure connectivity and Q# language features as the desktop version. However, the web doesn't support Python, Qiskit, or Cirq programs.
@@ -100,7 +100,7 @@ To learn and explore the Q# programming language, use the following resources:
 
 ## Related content
 
-- [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview)
+- [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview)
 - [Quickstart: Create your first Q# program](xref:microsoft.quantum.qsharp-quickstart)
 - [Reference: QDK extension for Visual Studio Code](xref:microsoft.quantum.reference.vscode)
 - [Q# language reference](xref:microsoft.quantum.overview.qsharp-language-reference)

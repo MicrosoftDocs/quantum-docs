@@ -2,11 +2,11 @@
 author: azure-quantum-content
 description: Learn how to submit Q#, OpenQASM, Qiskit, Cirq, and PennyLane programs to Azure Quantum with the QDK Python package.
 ms.author: quantumdocwriters
-ms.date: 08/25/2026
+ms.date: 12/09/2026
 ms.service: azure-quantum
 ms.subservice: qdk
 ms.topic: how-to
-no-loc: ["Microsoft Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "Azure Quantum", "Q#", "OpenQASM", "Qiskit", "Cirq", "PennyLane", "Python", "Jupyter Notebook", "QIR", target, targets]
+no-loc: ["Microsoft Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "Azure Quantum", "Q#", "OpenQASM", "Qiskit", "Cirq", "PennyLane", "Python", "Jupyter Notebook", "QIR", target, targets, "Azure CLI"]
 ai-usage: ai-assisted
 title: Submit jobs with the QDK Python package
 uid: microsoft.quantum.how-to.submit-jobs-python
@@ -25,23 +25,13 @@ This article provides job submission examples for each supported quantum languag
 - An Azure Quantum workspace. To create one, see [Create an Azure Quantum workspace](xref:microsoft.quantum.how-to.workspace).
 - Python 3.10 or later.
 - If you use a Jupyter notebook, a Jupyter environment such as the [Jupyter extension for VS Code](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) and the `ipykernel` package.
-- Install [Azure CLI](/cli/azure/install-azure-cli) with the `quantum` extension.
-
-    ```azurecli
-    az extension add --upgrade --name quantum
-    ```
-
-- Install the latest version of the `qdk` Python package with the `azure` and `jupyter` extras.
+- Install the latest version of the `qdk` Python package with the `azure` extra.
 
     ```bash
-    pip install --upgrade "qdk[azure,jupyter]"
+    python -m pip install --upgrade "qdk[azure]"
     ```
 
-    If you want to submit a Qiskit or Cirq program, install the `cirq` and `qiskit` extras.
-
-    ```bash
-    pip install --upgrade "qdk[qiskit,cirq]"
-    ```
+    For Qiskit jobs, use `qdk[azure,qiskit]` in the install command. For Cirq jobs, use `qdk[azure,cirq]` instead.
 
 ## Connect to your Azure Quantum workspace
 
@@ -50,21 +40,9 @@ This article provides job submission examples for each supported quantum languag
 
 Before you submit a job, you need to connect to an Azure Quantum workspace. The `qdk.azure` module provides the `Workspace` object to connect to Azure Quantum workspaces. To connect to your workspace, follow these steps.
 
-### Sign in with Azure CLI
+### Sign in to Azure
 
-If you didn't already, sign in to Azure from a terminal before you open a Jupyter notebook.
-
-```azurecli
-az login
-```
-
-If you don't sign in from the terminal, you need to authenticate every time you connect to a Quantum workspace through Python. If your account has access to multiple subscriptions, set the subscription that contains your Azure Quantum workspace.
-
-```azurecli
-az account set --subscription <subscription-id>
-```
-
-Run `az login` again when the session expires or when you want to use a different Azure account.
+You don't need the Azure CLI or its `quantum` extension to submit jobs from Python. If the QDK opens your browser when you connect, sign in with an Azure account that has access to your workspace. To sign in with the Azure CLI before you connect, see [Connect to your Azure Quantum workspace with the QDK or Azure CLI](xref:microsoft.quantum.how-to.connect-workspace#sign-in-to-azure-for-python).
 
 ### Get the resource ID of your workspace
 
@@ -88,8 +66,6 @@ Run `az login` again when the session expires or when you want to use a differen
     for target in workspace.get_targets():
         print(target.name)
     ```
-
-For other connection and authentication options, see [Connect to your Azure Quantum workspace](xref:microsoft.quantum.how-to.connect-workspace).
 
 > [!NOTE]
 > The following examples submit jobs to [simulator targets](xref:microsoft.quantum.machines.overview.backend-simulators). The targets available in your workspace depend on your configured providers.

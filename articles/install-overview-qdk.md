@@ -1,96 +1,118 @@
 ---
+title: Microsoft Quantum Development Kit installation and updates
+description: Install or update the Microsoft Quantum Development Kit. Set up the VS Code extension or install the QDK Python package in a virtual environment.
 author: azure-quantum-content
-description: Learn how to set up the Microsoft Quantum Development Kit VS Code extension and set up your environment for different languages and platforms.
 ms.author: quantumdocwriters
-ms.date: 10/19/2026
+ms.date: 12/04/2026
+ms.topic: how-to
 ms.service: azure-quantum
 ms.subservice: qdk
-ms.topic: install-set-up-deploy
-no-loc: ['Q#', '$$v', Quantum Development Kit, target, targets]
-title: Set up the Quantum Development Kit Extension
+no-loc: ["Microsoft Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "Q#", "OpenQASM", "Python", "Python Environments", "Jupyter", "Qiskit", "Azure Quantum", "PowerShell", "Bash", "Zsh"]
+ai-usage: ai-assisted
 uid: microsoft.quantum.install-qdk.overview
-# Customer intent: As a quantum developer, I want to configure my environment with the latest Microsoft Quantum tools. 
+# Customer intent: As a quantum developer, I want to install or update the QDK so that I can develop and run quantum programs.
 ---
 
-# Set up the Microsoft Quantum Development Kit
+# How to install and update the QDK
 
-In this article, you learn how to install the Microsoft Quantum Development Kit (QDK) extension for Visual Studio Code (VS Code), the QDK Python package with Jupyter Notebook support, and the Azure CLI.
+The Microsoft Quantum Development Kit (QDK) extension adds Q# and OpenQASM support to Visual Studio Code (VS Code). The QDK Python package works in Python scripts and Jupyter notebooks. Use either tool on its own or both in the same project.
 
 ## Prerequisites
 
-- The latest version of [VS Code](https://code.visualstudio.com/download).
-- If you want to submit jobs to Azure Quantum, then you need to have an Azure account with a quantum workspace. For more information, see [Create an Azure Quantum workspace](xref:microsoft.quantum.how-to.workspace).
+Your requirements depend on how you use the QDK.
 
-## Install the QDK extension
+- For the QDK extension, install the latest version of [VS Code](https://code.visualstudio.com/download).
+- For the Python package, install `pip` and [Python](https://www.python.org/downloads/) 3.10 or later.
+- If you work with Python in VS Code, install the [Python extension](https://marketplace.visualstudio.com/items?itemName=ms-python.python) and the [Python Environments extension](https://marketplace.visualstudio.com/items?itemName=ms-python.vscode-python-envs). If you use notebooks in VS Code, also install the [Jupyter extension](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter).
 
-To use the QDK in VS Code, install the [QDK extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). You can also use the QDK in [VS Code for the Web](https://vscode.dev/quantum) without installing the extension, but you won't have all the features of VS Code Desktop. For more information, see [Different ways to run Q# programs](xref:microsoft.quantum.qsharp-ways-to-work).
+You don't need an Azure account to use the QDK locally. To submit jobs to Azure Quantum, you need an Azure account and an Azure Quantum workspace. For setup instructions, see [Create an Azure Quantum workspace](xref:microsoft.quantum.how-to.workspace).
 
-You can now write, debug, and run Q# programs against the built-in quantum simulator. Or, if you have an Azure account, you can connect and submit Q# programs to quantum hardware, all from VS Code.
+## Install and update the QDK extension for VS Code
 
-To test your setup, see [Submit Q# jobs to Azure Quantum](xref:microsoft.quantum.submit-jobs?pivots=ide-qsharp).
+The extension includes tools to write, debug, and run quantum programs in VS Code.
 
-## Install the QDK Python package
+### Install the QDK extension
 
-With Python support in VS Code, you can embed or call Q# code from your Python programs or Jupyter notebooks, and run them on the built-in quantum simulators. You can also connect to your Azure Quantum workspace and submit your jobs to run on real quantum hardware.
+Install the [QDK extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode) from the Visual Studio Marketplace. To use the QDK without installing anything, open [VS Code for the Web](https://vscode.dev/quantum). For differences between the web and desktop versions, see [Different ways to run Q# programs](xref:microsoft.quantum.qsharp-ways-to-work).
 
-### Prerequisites
+### Update the VS Code extension
 
-- Install a Python environment (3.10 or greater, 3.11 recommended) with [Python and Pip](https://apps.microsoft.com/detail/9pnrbtzxmb4z).
-- Install the QDK extension in VS Code.
+VS Code automatically updates enabled extensions by default. If VS Code prompts you after an update, select **Restart Extensions** to use the new version. If auto-update is off, see [Update an extension manually](https://code.visualstudio.com/docs/configure/extensions/extension-marketplace#_update-an-extension-manually).
 
-### Install the required packages
+## Install and update the QDK Python package
 
-To add Python and Jupyter Notebook support:
+Install and update the package in the Python environment that runs your scripts or notebooks.
 
-1. Install the [Python](https://marketplace.visualstudio.com/items?itemName=ms-python.python) and [Jupyter](https://marketplace.visualstudio.com/items?itemName=ms-toolsai.jupyter) extensions for VS Code.
-1. Open the command line.
-1. Install the `qdk` Python package with the `azure` extra:
+### Create a Python virtual environment
 
-   ```cmd
-   python -m pip install "qdk[azure]"
-   ```
+A *virtual environment* is optional. It keeps the QDK and its dependencies separate from packages in other Python environments.
 
-1. For Qiskit version 1 and version 2 support, install the `qiskit` extra.
+#### Use VS Code
 
-   ```cmd
-   python -m pip install "qdk[qiskit]"
-   ```
+In desktop VS Code, open the folder for your Python scripts or notebooks. If you already have a Python environment, open the Command Palette and run **Python: Select Interpreter**. Then choose the environment that you want to use. To create a new environment, follow these steps:
 
-   > [!IMPORTANT]
-   > If you're updating from a previous Qiskit environment, then see [Update the `qdk.azure` module with Qiskit support](xref:microsoft.quantum.update-qdk##update-the-qdkazure-module-with-qiskit-support-in-a-virtual-python-environment-recommended).
+1. In the Command Palette, run **Python: Create Environment**.
+1. Choose **Venv** and a Python version. Follow the prompts to create the environment.
+1. Run **Python: Select Interpreter** and choose the new environment.
 
-1. To work in Jupyter Notebook and display visualizations, install the following Python packages:
+Open a new VS Code terminal after you select the interpreter. If VS Code doesn't activate your environment, use the activation command for your shell in [Use a terminal](#use-a-terminal).
 
-    ```cmd
-    python -m pip install "qdk[jupyter]" ipykernel ipympl jupyterlab
-    ```
+#### Use a terminal
 
-1. For quantum error correction features, install the `ec` extra (requires Python 3.11 or later).
+Open a terminal in the folder for your Python scripts or notebooks. If you already have an environment, run only the activation command for your shell and replace `.venv` with the path to your environment.
 
-   ```cmd
-   python -m pip install "qdk[ec]"
-   ```
+On Windows, run these commands in PowerShell.
 
-    For more information on how to install and use the `qdk.ec` module, see [How to install QDK for error correction](xref:microsoft.quantum.how-to.install-qdk-error-correction).
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-To test your setup, see [Submit Q# jobs with Python](xref:microsoft.quantum.submit-jobs?pivots=ide-python) or [Submit Q# jobs with Jupyter Notebooks](xref:microsoft.quantum.submit-jobs?pivots=ide-jupyter).
+On macOS or Linux, run these commands in Bash or Zsh.
 
-## Add support for the Azure CLI
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-You have the option to use the Azure CLI to submit quantum jobs from a terminal window in VS Code.
+Install or update `qdk` in the same terminal so that `pip` uses the virtual environment you just activated.
 
-1. Install the [Azure CLI](/cli/azure/install-azure-cli).
-1. Open a Windows command prompt or a terminal in VS Code.
-1. In the command prompt, run the following command to update to the latest Azure CLI `quantum` extension:
+### Install the QDK Python package
 
-    ```cmd
-    az extension add --upgrade -n quantum
-    ```
+The base package has what you need to compile and simulate Q# and OpenQASM programs locally. To install it, run this command:
 
-To test your setup, see [Submit Q# jobs to Azure Quantum](xref:microsoft.quantum.submit-jobs?pivots=ide-python).
+```console
+python -m pip install qdk
+```
+
+An *extra* installs dependencies for an optional feature. For example, `qdk[azure]` installs the Azure Quantum Python SDK for job submission and `qdk[qiskit]` adds support for local Qiskit work. To submit Qiskit circuits to Azure Quantum, install both extras in one command:
+
+```console
+python -m pip install "qdk[azure,qiskit]"
+```
+
+To check which extras a module needs, see [Reference: QDK Python modules and extras](xref:microsoft.quantum.reference.qdk-python-package).
+
+> [!NOTE]
+> If you use Jupyter notebooks in VS Code, run `python -m pip install ipykernel` in your Python environment. In your notebook, use **Select Kernel** to choose that environment. Install `qdk[jupyter]` if you want interactive QDK visualizations.
+
+### Update the QDK Python package
+
+In your Python environment, add `--upgrade` to the command that you used to install the QDK. For the base package, run this command:
+
+```console
+python -m pip install --upgrade qdk
+```
+
+If your project uses extras, keep them in the command. For example, if you submit Qiskit circuits to Azure Quantum, run `python -m pip install --upgrade "qdk[azure,qiskit]"`.
+
+> [!NOTE]
+> If a Qiskit dependency conflicts with other packages, [create a new virtual environment](#create-a-python-virtual-environment) with a different name. In the new environment, install the QDK with the extras that your project needs.
+
+To check the installed QDK version, run `python -m pip show qdk` in the same environment.
 
 ## Related content
 
-- [Different ways to run Q# programs](xref:microsoft.quantum.qsharp-ways-to-work)
 - [Quickstart: Create your first Q# program](xref:microsoft.quantum.qsharp-quickstart)
-- [Update the QDK to the latest version](xref:microsoft.quantum.update-qdk)
+- [How to submit jobs to Azure Quantum](xref:microsoft.quantum.submit-jobs)
+- [How to install QDK for error correction](xref:microsoft.quantum.how-to.install-qdk-error-correction)

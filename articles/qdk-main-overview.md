@@ -50,7 +50,7 @@ The QDK consists of the following components.
 
 To get started with the QDK, install the VS Code extension and Python libraries. You can use each component individually, or use them together for the same project. For example, you can quickly write and run Q# or OpenQASM programs in VS Code, then import the programs in Python to perform resource estimation for your program.
 
-For instructions on how install the QDK extension for VS Code and the Python package, see [Set up the QDK extension](xref:microsoft.quantum.install-qdk.overview). To install the QDK/Chemistry library, see [How to install QDK for chemistry](xref:microsoft.quantum.how-to.install-qdk-chemistry).
+For instructions on how install the QDK extension for VS Code and the Python package, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview). To install the QDK/Chemistry library, see [How to install QDK for chemistry](xref:microsoft.quantum.how-to.install-qdk-chemistry).
 
 👉 **[Explore the latest QDK updates at quantum.microsoft.com](https://quantum.microsoft.com/en-us/tools/microsoft-quantum-development-kit)**
 

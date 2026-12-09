@@ -26,7 +26,7 @@ If you use Qiskit, Cirq, PennyLane, or a Python-based Q# or OpenQASM workflow, s
 - The latest version of [VS Code](https://code.visualstudio.com/download).
 - The latest version of the [QDK extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode).
 
-For installation details, see [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview).
+For installation details, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 > [!NOTE]
 > The examples in this article submit jobs to [simulator targets](xref:microsoft.quantum.machines.overview.backend-simulators). The targets available to you depend on the providers that you configure in your workspace.
