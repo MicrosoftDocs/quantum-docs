@@ -119,7 +119,7 @@ MyQuantumJob  b2f07cc4-b49b-40b0-b63b-9a4885e5fef5  Succeeded  rigetti.sim.qvm  
 
 ## Job counts
 
-To get counts that result from a large number of jobs, you may want to perform a [local install of the Quantum Development Kit tools](xref:microsoft.quantum.install-qdk.overview). With a local install, you can store the job IDs locally. 
+If you need counts from many jobs, a local install of the Quantum Development Kit tools lets you store the job IDs on your computer. For installation instructions, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview). 
 
 You can copy the following code to get the list of jobs and their results:
 

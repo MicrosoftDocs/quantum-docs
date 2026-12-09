@@ -24,7 +24,7 @@ The examples in this article use a state preparation workflow: choose an operati
 ## Prerequisites
 
 - Python 3.10 or later.
-- The QDK Python package. For installation instructions, see [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview).
+- The QDK Python package. For installation instructions, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 - A Jupyter Notebook environment, if you want to run the examples in a notebook instead of a Python file. This environment is optional.
 
 Run the examples in order and in the same Python session.

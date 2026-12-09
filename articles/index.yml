@@ -44,7 +44,7 @@ landingContent:
     linkLists:
       - linkListType: download
         links:
-          - text: Set up the Microsoft Quantum Development Kit
+          - text: How to install and update the QDK
             url: install-overview-qdk.md
       - linkListType: overview
         links:

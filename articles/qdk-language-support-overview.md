@@ -57,7 +57,7 @@ The following table compares the availability of languages, frameworks, and circ
 
 ## Next steps
 
-To get started with the quantum programming languages, frameworks, and circuit formats in the QDK, install the QDK extension for VS Code and the QDK Python package. For more information, see [Set up the QDK](xref:microsoft.quantum.install-qdk.overview).
+To get started with the quantum programming languages, frameworks, and circuit formats in the QDK, install the QDK extension for VS Code and the QDK Python package. For more information, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 To submit quantum programs to Azure Quantum, see the following guides:
 

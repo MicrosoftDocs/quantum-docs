@@ -1255,6 +1255,11 @@
       "source_path": "articles/testing-debugging.md",
       "redirect_url": "/azure/quantum/debug-quantum-code",
       "redirect_document_id": false
+    },
+    {
+      "source_path": "articles/install-update-qdk.md",
+      "redirect_url": "/azure/quantum/install-overview-qdk",
+      "redirect_document_id": false
     }
   ]
 }

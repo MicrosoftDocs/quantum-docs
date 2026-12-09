@@ -24,7 +24,7 @@ To use the Azure Quantum service, you need:
 - An Azure resource group where the quantum workspace lives.
 - A storage account in the resource group to be associated with the quantum workspace. Multiple workspaces can be associated with the same account.
 - The [Azure CLI](/cli/azure/install-azure-cli).
-- The [Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview).
+- The Microsoft Quantum Development Kit. For installation instructions, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 > [!IMPORTANT]
 > Although multiple workspaces can use the same storage account, don't share a storage account across workspaces that require different access. Each workspace can provide another path to the account's data. For more information, see [Understand Azure Quantum workspace and storage security boundaries](xref:microsoft.quantum.security.workspace-storage-boundaries).

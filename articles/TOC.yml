@@ -58,8 +58,6 @@
       href: how-to-set-resource-locks.md
   - name: Maintenance
     items:
-    - name: Update the QDK
-      href: install-update-qdk.md
     - name: Add or remove a provider
       href: how-to-add-a-provider.md
   - name: Integrate with Azure Architecture
@@ -118,8 +116,10 @@
     href: qdk-main-overview.md
   - name: Get started with the QDK
     items:
-    - name: Set up the QDK
+    - name: Install and update the QDK
       href: install-overview-qdk.md
+    - name: QDK Python modules and extras
+      href: qdk-python-package-reference.md
     - name: Visual Studio Code agent mode
       href: qdk-vscode-agent-setup.md
     - name: VS Code reference for the QDK
@@ -156,10 +156,10 @@
       items:
       - name: Neutral atom device simulation in the QDK
         href: overview-qdk-neutral-atom-simulator.md
-      - name: How to use the neutral atom device visualizer
-        href: how-to-use-neutral-atom-visualizer.md
       - name: Build noise models for neutral atom device simulations
         href: neutral-atom-noise-models.md
+      - name: How to use the neutral atom device visualizer
+        href: how-to-use-neutral-atom-visualizer.md
   - name: "Applications: Chemistry"
     items:
     - name: Welcome to QDK for chemistry

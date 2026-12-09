@@ -108,7 +108,7 @@ The `Period` column indicates the period when your quota is renewed.
 
 ### Track quotas with the QDK Python package
 
-1. Install the latest version of the [`qdk` Python package](xref:microsoft.quantum.install-qdk.overview).
+1. Install the latest version of the `qdk` Python package. For instructions, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 1. Open a new Python file.
 1. Create a `Workspace` object to connect to the workspace that you previously deployed in Azure.
 

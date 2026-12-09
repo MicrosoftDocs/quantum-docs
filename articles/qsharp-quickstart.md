@@ -29,7 +29,7 @@ In this quickstart, you:
 ## Prerequisites
 
 - The latest version of [Visual Studio Code](https://code.visualstudio.com/download).
-- The [Microsoft Quantum Development Kit (QDK) extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). For installation details, see [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview).
+- The [Microsoft Quantum Development Kit (QDK) extension](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). For installation details, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview).
 
 ## Create a Q# file
 

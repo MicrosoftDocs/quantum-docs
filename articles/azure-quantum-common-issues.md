@@ -43,7 +43,7 @@ os.environ["AZURE_QUANTUM_CONNECTION_STRING"] = connection_string
 
 ### Issue: I can't find the target that I want to submit my job to
 
-If the Azure Quantum target that you want to run your job on isn't in the available target list, then update to the latest version of the [Quantum Development Kit (QDK) for Visual Studio Code (VS Code)](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). For more information, see [Update the QDK](xref:microsoft.quantum.update-qdk).
+If the Azure Quantum target that you want to run your job on isn't in the available target list, then update to the latest version of the [Quantum Development Kit (QDK) for Visual Studio Code (VS Code)](https://marketplace.visualstudio.com/items?itemName=quantum.qsharp-lang-vscode). For update instructions, see [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview#update-the-vs-code-extension).
 
 ### Issue: Operation returns an invalid status code 'Unauthorized'
 

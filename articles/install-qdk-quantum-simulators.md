@@ -168,5 +168,5 @@ run_qir(qir, type="gpu", shots=10)
 
 ## Related content
 
-- [Set up the Microsoft Quantum Development Kit](xref:microsoft.quantum.install-qdk.overview)
+- [How to install and update the QDK](xref:microsoft.quantum.install-qdk.overview)
 - [How to install QDK for error correction](xref:microsoft.quantum.how-to.install-qdk-error-correction)
