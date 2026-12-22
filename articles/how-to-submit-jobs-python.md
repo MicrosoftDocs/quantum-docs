@@ -42,7 +42,7 @@ Before you submit a job, you need to connect to an Azure Quantum workspace. The 
 
 ### Sign in to Azure
 
-You don't need the Azure CLI or its `quantum` extension to submit jobs from Python. If the QDK opens your browser when you connect, sign in with an Azure account that has access to your workspace. To sign in with the Azure CLI before you connect, see [Connect to your Azure Quantum workspace with the QDK or Azure CLI](xref:microsoft.quantum.how-to.connect-workspace#sign-in-to-azure-for-python).
+You don't need the Azure CLI or its `quantum` extension to submit jobs from Python. If the QDK opens your browser when you connect, sign in with an Azure account that has access to your workspace. To sign in with the Azure CLI before you connect, see [Connect to your Azure Quantum workspace](xref:microsoft.quantum.how-to.connect-workspace#use-workspace-parameters-to-connect-to-your-azure-quantum-workspace).
 
 ### Get the resource ID of your workspace
 
