@@ -71,7 +71,7 @@ In debug mode, you can set breakpoints in your code to help you debug. The state
 
 To run OpenQASM programs on Azure Quantum targets, you need to have an Azure Quantum workspace. To create an Azure Quantum workspace, see [Create an Azure Quantum workspace](xref:microsoft.quantum.how-to.workspace).
 
-To submit OpenQASM jobs to Azure Quantum from VS Code, you need to connect to your Azure Quantum workspace. To connect to your workspace from VS Code, see [Connect with a connection string](xref:microsoft.quantum.how-to.connect-workspace#connect-with-a-connection-string).
+To submit OpenQASM jobs to Azure Quantum from VS Code, you need to connect to your Azure Quantum workspace. To connect to your workspace from VS Code, see [Connect to your Azure Quantum workspace](xref:microsoft.quantum.how-to.connect-workspace#connect-by-using-a-connection-string).
 
 To submit an OpenQASM job to Azure Quantum from VS Code, follow these steps:
 

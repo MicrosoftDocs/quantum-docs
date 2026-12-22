@@ -1,30 +1,30 @@
 ---
 title: Connect to your Azure Quantum workspace
-description: Learn how to connect and access to your Azure Quantum workspace using connection string and workspace parameters.
+description: Learn how to connect to your Azure Quantum workspace by using a connection string or workspace parameters.
 author: azure-quantum-content
 ms.author: quantumdocwriters
-ms.date: 08/20/2026
+ms.date: 12/21/2026
 ms.topic: how-to
 ms.service: azure-quantum
 ms.subservice: qdk
-no-loc: ["Azure Quantum", "Microsoft Quantum", "Microsoft Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "Python", "Azure CLI", "Microsoft Entra ID", "Q#", "$$v"]
+no-loc: ["Azure Quantum", "Microsoft Quantum", "Microsoft Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "Python", "Azure CLI", "Microsoft Entra ID", "Azure Key Vault", "Bash", "PowerShell", "Q#", "$$v"]
+ai-usage: ai-assisted
 uid: microsoft.quantum.how-to.connect-workspace
 # Customer intent: As a quantum developer, I want to connect to my Azure Quantum workspace so I can submit my quantum programs to the Azure Quantum service.
 ms.custom:
   - sfi-image-nochange
-  - sfi-ropc-nochange
 ---
 
-# Connect to your Azure Quantum workspace with the QDK or Azure CLI
+# Connect to your Azure Quantum workspace
 
-If you have an Azure Quantum workspace, you can use the `qdk.azure` Python module the connect to the workspace and submit your code to run on Azure Quantum. The `qdk.azure` module provides a [`Workspace` class](xref:azure.quantum.Workspace) that represents an Azure Quantum workspace.
+If you have an Azure Quantum workspace, use the `qdk.azure` Python module to connect to the workspace and submit your code to run on Azure Quantum. The `qdk.azure` module provides a [`Workspace` class](xref:azure.quantum.Workspace) that represents an Azure Quantum workspace.
 
 > [!WARNING]
 > Starting January 11, 2027, Azure Quantum requires users in a Quantum workspace to have the **Quantum Workspace Data Reader** or **Quantum Workspace Data Contributor** role to view job results. The **Quantum Workspace Data Contributor** role will be required to submit jobs. To avoid interruptions to your Azure Quantum workflows, assign these roles to the appropriate users before the deadline. For more information, see [Assign data access roles for users in the workspace](xref:microsoft.quantum.how-to.workspace#assign-data-access-roles-for-users-in-the-workspace).
 
 ## Prerequisites
 
-To connect to your workspace with the `qdk.azure` module, you need:
+To connect to your workspace by using the `qdk.azure` module, you need:
 
 - An Azure account with an active subscription. If you don't have an Azure account, register for free and sign up for a [pay-as-you-go subscription](https://azure.microsoft.com/pricing/purchase-options/pay-as-you-go).
 - An Azure Quantum workspace. If you don't have a workspace, see [Create an Azure Quantum workspace](xref:microsoft.quantum.how-to.workspace).
@@ -36,13 +36,13 @@ To connect to your workspace with the `qdk.azure` module, you need:
 
 If you use the Azure CLI, update to the latest version. For installation instructions, see:
 
-- [Install Azure CLI on Windows](/cli/azure/install-azure-cli-windows)
-- [Install Azure CLI on Linux](/cli/azure/install-azure-cli-linux)
+- [Install the Azure CLI on Windows](/cli/azure/install-azure-cli-windows)
+- [Install the Azure CLI on Linux](/cli/azure/install-azure-cli-linux)
 - [Install Azure CLI on macOS](/cli/azure/install-azure-cli-macos)
 
-## Connect with an Azure account
+## Connect by using an Azure account
 
-Use an Azure account to connect to your Azure Quantum workspace with the Microsoft Quantum Development Kit (QDK) extension in Visual Studio Code (VS Code).
+Use an Azure account to connect to your Azure Quantum workspace by using the Microsoft Quantum Development Kit (QDK) extension in Visual Studio Code (VS Code).
 
 1. Open VS Code.
 1. Select **View** > **Command Palette**.
@@ -56,7 +56,7 @@ To view your Azure Quantum workspace, select the **Microsoft Quantum** icon on t
 
 :::image type="content" source="media/vscode-microsoft-quantum-panel-icon.png" alt-text="Screenshot of the Microsoft Quantum panel icon on the Activity Bar in Visual Studio Code.":::
 
-## Connect with a connection string
+## Connect by using a connection string
 
 > [!NOTE]
 > Connection strings are less secure than an Azure account.
@@ -67,29 +67,20 @@ Use a connection string to specify the connection parameters for an Azure Quantu
 - You want to share access to your workspace with others for a limited time.
 - You can't use Microsoft Entra ID because of company policies.
 
-> [!TIP]
-> Every Azure Quantum workspace has a primary key and a secondary key, and each key has its own connection string. To let others use your workspace, share the secondary key and keep the primary key for your own services. That way, you can replace the secondary key without causing downtime in your services. For more information about sharing access to your workspace, see [Share your workspace access](xref:microsoft.quantum.how-to.share-access-workspace).
-
-### Copy the connection string
-
-1. Sign in to the [Azure portal](https://portal.azure.com/).
-1. Go to your Azure Quantum workspace.
-1. In the workspace panel, expand the **Operations** dropdown and select **Access Keys**.
-1. If the **Access Keys** slider is set to **Disabled**, set it to **Enabled**.
-1. Select the **Copy** icon for the connection string that you want to copy. You can choose either the primary or secondary connection string.
+To copy a connection string from the Azure portal or list it by using the Azure CLI, see [Authenticate in your workspace by using an access key](xref:microsoft.quantum.how-to.manage-access-keys#get-your-access-keys-and-connection-strings).
 
 > [!WARNING]
 > Storing your account access keys or connection strings in clear text is a security risk. Store your account keys in an encrypted format, or migrate your apps to use Microsoft Entra authorization for your Azure Quantum workspace.
 
 ### Use the connection string to access your Azure Quantum workspace
 
-Use the connection string you copied to connect to your Azure Quantum workspace with the `qdk.azure` module or the QDK extension in VS Code.
+Use the connection string you copied to connect to your Azure Quantum workspace by using the `qdk.azure` module or the QDK extension in VS Code.
 
 #### [Python](#tab/tabid-python1)
 
 To connect to your Azure Quantum workspace, choose one of the following methods.
 
-- Use the `from_connection_string` function to create a `Workspace` object.
+- Use the `from_connection_string` method to create a `Workspace` object.
 
     ```python
     from qdk.azure import Workspace 
@@ -100,17 +91,30 @@ To connect to your Azure Quantum workspace, choose one of the following methods.
     print(workspace.get_targets())
     ```
 
-- Store your connection string in an environment variable.
+- Store your connection string in the `AZURE_QUANTUM_CONNECTION_STRING` environment variable, and then create a `Workspace` object without arguments. This option keeps the connection string out of your code.
+
+    In the terminal where you run your Python code, set the environment variable. Replace *`<ConnectionString>`* with your connection string. In Bash, run the following command.
+
+    ```bash
+    export AZURE_QUANTUM_CONNECTION_STRING="<ConnectionString>"
+    ```
+
+    In PowerShell, run the following command.
+
+    ```powershell
+    $env:AZURE_QUANTUM_CONNECTION_STRING = "<ConnectionString>"
+    ```
+
+    > [!NOTE]
+    > Your shell might save these commands, including the connection string, in its history file. To avoid clear-text copies, store the connection string in a secret store, such as Azure Key Vault. For more information, see [About Azure Key Vault](/azure/key-vault/general/overview).
+
+    From the same terminal, run your Python code.
 
     ```python
-    import os
-    from qdk.azure import Workspace 
-    
-    connection_string = "<ConnectionString>" # Replace with your connection string
-    os.environ["AZURE_QUANTUM_CONNECTION_STRING"] = connection_string 
-    
-    workspace = Workspace() 
-    print(workspace.get_targets()) 
+    from qdk.azure import Workspace
+
+    workspace = Workspace()
+    print(workspace.get_targets())
     ```
 
 #### [VS Code](#tab/tabid-vscode1)
@@ -127,21 +131,21 @@ To view your Azure Quantum workspace, select the **Microsoft Quantum** icon on t
 
 ***
 
-For more information about how to work with keys, see [Authenticate in your workspace using an access key](xref:microsoft.quantum.how-to.manage-access-keys).
+For more information about how to work with keys, see [Authenticate in your workspace by using an access key](xref:microsoft.quantum.how-to.manage-access-keys).
 
 > [!IMPORTANT]
-> If you disable access keys for your workspace, you can't connect with connection strings. Use workspace parameters instead.
+> If you disable access keys for your workspace, you can't connect by using connection strings. Use workspace parameters instead.
 
-## Connect to your workspace with workspace parameters
+## Connect to your workspace by using workspace parameters
 
 Every Azure Quantum workspace has a unique set of parameters that you use to connect to the workspace.
 
-| Parameter         | Description                                           | Use when you connect with |
-|-------------------|-------------------------------------------------------|---------------------------|
-| `subscription_id` | The Azure subscription ID.                            | Azure CLI                 |
-| `resource_group`  | The Azure resource group name.                        | Azure CLI                 |
-| `name`            | The name of your Azure Quantum workspace.             | Azure CLI                 |
-| `resource_id`     | The Azure resource ID of the Azure Quantum workspace. | Python                    |
+| Parameter         | Description                                           | Use when you connect by using |
+|-------------------|-------------------------------------------------------|-------------------------------|
+| `subscription_id` | The Azure subscription ID.                            | Azure CLI                     |
+| `resource_group`  | The Azure resource group name.                        | Azure CLI                     |
+| `name`            | The name of your Azure Quantum workspace.             | Azure CLI                     |
+| `resource_id`     | The Azure resource ID of the Azure Quantum workspace. | Python                        |
 
 To find your workspace parameters, follow these steps:
 
@@ -221,8 +225,8 @@ Use the Azure CLI to connect to your workspace. For more information, see [Manag
 
 ## Related content
 
-- [Manage quantum workspaces with Azure CLI](xref:microsoft.quantum.workspaces-cli)
+- [Manage quantum workspaces with the Azure CLI](xref:microsoft.quantum.workspaces-cli)
 - [Share access to your Azure Quantum workspace](xref:microsoft.quantum.how-to.share-access-workspace)
-- [Manage quantum workspaces with the Azure Resource Manager](xref:microsoft.quantum.workspaces-arm)
-- [Authenticate using a service principal](xref:microsoft.quantum.optimization.authenticate-service-principal)
-- [Authenticate using a managed identity](xref:microsoft.quantum.optimization.authenticate-managed-identity)
+- [Manage quantum workspaces using Bicep](xref:microsoft.quantum.workspaces-arm)
+- [Authenticate in your workspace using a service principal](xref:microsoft.quantum.optimization.authenticate-service-principal)
+- [Authenticate in your workspace using a managed identity](xref:microsoft.quantum.optimization.authenticate-managed-identity)

@@ -50,6 +50,6 @@ Each user must have an account in your organization's Microsoft Entra ID before 
 
 ## Share access using a connection string
 
-You can share the access to your Azure Quantum workspace using a [connection string](xref:microsoft.quantum.how-to.connect-workspace#connect-with-connection-string). The connection string contains the information needed to connect to your workspace, including the subscription ID, resource group, workspace name, and location.
+You can share access to your Azure Quantum workspace by using a connection string. The connection string contains the information needed to connect to your workspace, including the subscription ID, resource group, workspace name, and location. For more information, see [Connect to your Azure Quantum workspace](xref:microsoft.quantum.how-to.connect-workspace#connect-by-using-a-connection-string).
 
 Every Azure Quantum workspace has **primary and secondary** keys, and their corresponding connection strings. If you want to allow access to your workspace to others, you can share your secondary key and you use your primary for your own services. This way, you can replace the secondary key as needed without having downtime in your own services.

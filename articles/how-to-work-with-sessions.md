@@ -58,7 +58,7 @@ Each session has a unique ID and status. Sessions can have the following statuse
 
 ## Retrieve and list sessions
 
-The following table shows the Python commands to get the list of all sessions and all jobs for a given session. To connect to your workspace through the `qdk.azure` module, see [Connect to your Azure Quantum workspace with the QDK or Azure CLI](xref:microsoft.quantum.how-to.connect-workspace).
+The following table shows the Python commands to get the list of all sessions and all jobs for a given session. To connect to your workspace through the `qdk.azure` module, see [Connect to your Azure Quantum workspace](xref:microsoft.quantum.how-to.connect-workspace).
 
 | Command                                                                                                            | Description                                                                                   |
 |--------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
