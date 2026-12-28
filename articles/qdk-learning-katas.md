@@ -1,12 +1,12 @@
 ---
 author: azure-quantum-content
 description: Learn how to use the Quantum Katas course in QDK Learning to study quantum computing and practice Q# programming.
-ms.date: 09/17/2026
+ms.date: 12/22/2026
 ms.author: quantumdocwriters
 ms.service: azure-quantum
 ms.subservice: qdk
 ms.topic: how-to
-no-loc: ["Microsoft", "Microsoft Quantum", "Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "QDK Learning", "Quantum Katas", "Katas", "kata", "Q#", "GitHub Copilot", "Copilot", "Copilot Chat", "Jupyter", "Grover's algorithm"]
+no-loc: ["Microsoft", "Microsoft Quantum", "Quantum Development Kit", "QDK", "Visual Studio Code", "VS Code", "QDK Learning", "Quantum Katas", "Katas", "kata", "Q#", "GitHub Copilot", "Copilot", "Copilot Chat", "Grover's algorithm"]
 ai-usage: ai-assisted
 title: Learn quantum computing and Q# with the Quantum Katas
 uid: microsoft.quantum.how-to.qdk-learning-katas
@@ -15,9 +15,9 @@ uid: microsoft.quantum.how-to.qdk-learning-katas
 
 # Learn quantum computing and Q# with the Quantum Katas
 
-The Quantum Katas in QDK Learning are a self-paced course. QDK Learning is available in The Microsoft Quantum Development Kit (QDK) extension for Visual Studio Code (VS Code). The Katas course teaches quantum computing concepts and programming in Q#. Each kata includes explanations, examples, and coding exercises to help you apply what you learn.
+The Quantum Katas in QDK Learning are a self-paced course. QDK Learning is available in the Microsoft Quantum Development Kit (QDK) extension for Visual Studio Code (VS Code). The Katas course teaches quantum computing concepts and programming in Q#. Each kata includes explanations, examples, and coding exercises to help you apply what you learn.
 
-*Kata* means "form" in Japanese and refers to a pattern for learning and practicing new skills.
+*Kata* means "form" in Japanese and refers to a pattern that helps you learn and practice new skills.
 
 Work through the Quantum Katas to:
 
@@ -37,22 +37,20 @@ To use the Quantum Katas, you need:
 
 To use the AI-assisted learning features, sign in to GitHub Copilot in VS Code.
 
-If you haven't used QDK Learning before, see [QDK Learning overview](xref:microsoft.quantum.overview.qdk-learning).
+If you're new to QDK Learning, see [QDK Learning overview](xref:microsoft.quantum.overview.qdk-learning).
 
 ## Start the Quantum Katas
 
-To start the Quantum Katas, follow these steps.
+The Quantum Katas run in the QDK extension, so you don't need to set up a Python environment.
 
 1. In VS Code, open the folder where you want to save your course files.
 1. On the **Activity Bar**, select the **Microsoft Quantum** icon.
 1. If the workspace isn't set up for QDK Learning, select **Start learning**.
-1. In the **Learning** view, find **Quantum Katas** and then select **Switch Course**.
-1. Expand the **Quantum Katas** course.
-1. Select **Getting Started** to open the first lesson.
+1. In the **Learning** view, select **Switch Course** for **Quantum Katas**, or ask the QDK Learning agent to open the course.
 
 :::image type="content" source="media/qdk-learning-katas-expanded.png" alt-text="Screenshot of Visual Studio Code that shows the expanded Quantum Katas course and its units. A yellow box highlights the Switch Course icon.":::
 
-If you previously started the Quantum Katas in this workspace, QDK Learning returns to your saved position. To continue directly from that position, select **Up next** under the **Quantum Katas** course.
+QDK Learning opens the first incomplete activity in the **Lesson** tab. For a new course, that activity is the first lesson in **Getting Started**.
 
 ## Go through the Quantum Katas
 
@@ -82,7 +80,7 @@ Exercise activities open a Q# file with placeholder code. To complete an exercis
 
 1. Read the exercise instructions in the **Lesson** tab.
 1. Complete the code in the `.qs` file.
-1. Select **Check** in the **Lesson** tab, or select **Check Solution** above the exercise code.
+1. Select **Check** in the **Lesson** tab, or select **Check Solution** in the exercise file.
 1. If the solution is correct, select **Next** to continue.
 
 Exercise activities include the following actions.
@@ -94,13 +92,13 @@ Exercise activities include the following actions.
 | **Reset** | Restore the original placeholder code and discard your changes to the exercise. |
 | **Back**  | Go to the previous activity.                                                    |
 
-If your solution isn't correct, a **Check failed** message provides more information. Select **What went wrong?** to ask the QDK Learning agent for help without revealing the full solution.
+If your solution isn't correct, a **Check failed** message shows more information. Select **What went wrong?** to ask the QDK Learning agent for help without revealing the full solution.
 
-After you complete an exercise, **Next** becomes the primary action. To run the validation again, select **Check**. You can ask Copilot to show alternative solutions to some problems.
+After you complete an exercise, **Next** becomes the primary action. To run the validation again, select **Check**. If the exercise has more than one solution, select **See alternative approaches** to ask the QDK Learning agent about other ways to solve it.
 
 ## Use Copilot to support your learning
 
-The QDK Learning agent uses your current kata, lesson, and code as context. Use the buttons in the **Lesson** tab or enter your own prompt in Copilot Chat.
+The QDK Learning agent knows which kata and lesson you're working on, and it can read your code. Use the buttons in the **Lesson** tab or enter your own prompt in Copilot Chat.
 
 For example, try the following prompts.
 
@@ -118,25 +116,26 @@ For example, try the following prompts.
 
 ## Save and reset your progress
 
-QDK Learning automatically saves your place in the course and completed activities in the `qdk-learning.json` file at the root of your workspace. QDK Learning saves the Q# files that you edit in the `qdk-learning` folder.
+QDK Learning automatically saves your place in the course and completed activities in the `qdk-learning.json` file at the root of your workspace. The Q# files that you edit are in the `qdk-learning` folder.
 
-To continue later:
+To continue later, follow these steps.
 
-1. In Visual Studio Code, open the same workspace folder.
-1. Select the **Microsoft Quantum** icon.
+1. In VS Code, open the same workspace folder.
+1. On the **Activity Bar**, select the **Microsoft Quantum** icon.
 1. Expand the **Learning** view and then the **Quantum Katas** course.
 1. Select **Up next** to return to your current activity.
 
-To reset an individual exercise:
+To reset an exercise, follow these steps.
 
 1. Select **Reset** in the **Lesson** tab or **Reset Exercise** in the Q# code editor.
-1. Confirm the reset. QDK Learning replaces your code.
+1. In the confirmation message, select **Reset**. QDK Learning replaces your code with the original placeholder code.
 
-You can also ask Copilot to reset a lesson for you.
+You can also ask the QDK Learning agent to reset the current exercise.
 
-## Next steps
+## Related content
 
 - [QDK Learning overview](xref:microsoft.quantum.overview.qdk-learning)
 - [Learn quantum chemistry with QDK Learning](xref:microsoft.quantum.how-to.qdk-learning-ground-state-energy)
-- [Introduction to Q#](xref:microsoft.quantum.qsharp-overview)
-- [Create your first Q# program](xref:microsoft.quantum.qsharp-quickstart)
+- [Learn quantum error correction with QDK Learning](xref:microsoft.quantum.how-to.qdk-learning-qec-protocol)
+- [Introduction to the quantum programming language Q#](xref:microsoft.quantum.qsharp-overview)
+- [Quickstart: Create your first Q# program](xref:microsoft.quantum.qsharp-quickstart)

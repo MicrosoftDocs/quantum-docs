@@ -7,7 +7,7 @@ ms.date: 10/21/2026
 ms.topic: overview
 ms.service: azure-quantum
 ms.subservice: qdk
-no-loc: ["Microsoft Quantum Development Kit", "Quantum Development Kit", "QDK", "Python", "qodec", "deq", "Quantum Intermediate Representation", "QIR", "Q#", "OpenQASM", "YAML", "Pauli", "CSS"]
+no-loc: ["Microsoft Quantum Development Kit", "Quantum Development Kit", "QDK", "QDK Learning", "Python", "qodec", "deq", "Quantum Intermediate Representation", "QIR", "Q#", "OpenQASM", "YAML", "Pauli", "CSS"]
 ai-usage: ai-assisted
 uid: microsoft.quantum.overview.qdk-for-error-correction
 # Customer intent: As a quantum developer or researcher, I want to understand the QDK error correction tools so that I can choose the right workflow for my protocol.
@@ -129,5 +129,6 @@ Not every code supports every candidate. With the default setting `strict=True`,
 - To prepare a Python environment, see [How to install QDK for error correction](xref:microsoft.quantum.how-to.install-qdk-error-correction).
 - To define a code and create a protocol, see [Develop and validate a QEC protocol](xref:microsoft.quantum.how-to.develop-qec-protocol).
 - To compile, simulate, and decode logical programs, see [Run and decode logical programs](xref:microsoft.quantum.how-to.run-decode-logical-programs).
+- To learn the workflow step by step in an interactive course, see [Learn quantum error correction with QDK Learning](xref:microsoft.quantum.how-to.qdk-learning-qec-protocol).
 
 For a complete notebook that follows the full workflow, see [Develop and test a QEC protocol](https://github.com/microsoft/qdk/blob/main/samples/notebooks/qdk_ec/qdk_ec_walkthrough.ipynb) in the QDK repository.
