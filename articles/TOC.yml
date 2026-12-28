@@ -204,12 +204,14 @@
       href: run-decode-logical-programs.md
   - name: QDK Learning
     items:
-    - name: Develop your skills with QDK Learning
+    - name: QDK Learning overview
       href: qdk-learning-overview.md
     - name: Learn about quantum computing and Q# with the Quantum Katas
       href: qdk-learning-katas.md
-    - name: Learn about quantum chemistry with QDK Learning
+    - name: Learn about quantum chemistry
       href: qdk-learning-quantum-chemistry.md
+    - name: Learn about quantum error correction
+      href: qdk-learning-error-correction.md
   - name: Test and debug
     items:
     - name: Test quantum programs

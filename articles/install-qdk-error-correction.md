@@ -7,7 +7,7 @@ ms.date: 10/21/2026
 ms.topic: how-to
 ms.service: azure-quantum
 ms.subservice: qdk
-no-loc: ["QDK", "Python", "qodec", "qdk-ec", "Stim", "Windows", "Linux", "macOS", "Arm64", "Jupyter Notebook", "C++", "HiGHS", "MWPF", "deq", "C4", "YAML"]
+no-loc: ["QDK", "Python", "qodec", "Stim", "Windows", "Linux", "macOS", "Arm64", "Jupyter", "Jupyter Notebook", "C++", "HiGHS", "MWPF", "deq", "C4", "YAML"]
 ai-usage: ai-assisted
 uid: microsoft.quantum.how-to.install-qdk-error-correction
 # Customer intent: As a quantum developer or researcher, I want to install the QDK error correction tools so that I can develop and test QEC protocols.
@@ -15,7 +15,7 @@ uid: microsoft.quantum.how-to.install-qdk-error-correction
 
 # How to install QDK for error correction
 
-Install the `qdk.ec` Python module from the Microsoft Quantum Development Kit (QDK) to develop and test quantum error correction (QEC) codes and protocols. The module uses the `qodec` package for protocol models and persistence.
+To develop and test quantum error correction (QEC) codes and protocols, install the `qdk.ec` Python module from the Microsoft Quantum Development Kit (QDK). This module uses the `qodec` package for protocol models and persistence.
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ The base `qdk` package supports Python 3.10 or later. The `qdk.ec` module requir
 
 Use a virtual environment to keep the `qdk.ec` dependencies separate from other Python projects.
 
-1. Create the virtual environment, for example `.venv`.
+1. Create a virtual environment, such as `.venv`.
 
    ```bash
    python -m venv .venv
@@ -38,13 +38,13 @@ Use a virtual environment to keep the `qdk.ec` dependencies separate from other 
 
 1. Activate the environment.
 
-   On Windows:
+   On Windows, run this command.
 
    ```powershell
    .venv\Scripts\Activate.ps1
    ```
 
-   On Linux or macOS:
+   On Linux or macOS, run this command.
 
    ```bash
    source .venv/bin/activate
@@ -79,9 +79,9 @@ The `ec` extra installs `qodec`, the Stim parser on supported platforms, and the
 
 Stim doesn't publish wheels for Linux Arm64 or Windows Arm64. On those platforms, `qdk[ec]` installs qodec without its Stim parser.
 
-You can load and save YAML qodecs and use a custom circuit parser. Features that parse `format="stim"` circuits don't work on these platforms. This limitation includes `qdk.ec.build_qodec`.
+You can load and save YAML qodecs and use a custom circuit parser. Features that parse `format="stim"` circuits don't work on these platforms. These features include `qdk.ec.build_qodec`.
 
-To enable the parser, install Stim separately. Your system needs a C++20 compiler to install Stim.
+To use the parser, install Stim separately. Your system needs a C++20 compiler to install Stim.
 
 ```bash
 python -m pip install --upgrade stim
@@ -89,22 +89,20 @@ python -m pip install --upgrade stim
 
 ## Install optional distance and decoder packages
 
-The default distance solver uses HiGHS, which the `qdk.ec` module includes. To select the optional MWPF solver, install `mwpf` separately.
+The default distance solver uses HiGHS, which the `ec` extra installs. To select the optional MWPF solver, install `mwpf` separately.
 
 ```bash
 python -m pip install mwpf
 ```
 
-To use the deq circuit-level decoder with `qdk.simulation.run_qir`, install `deq` and `deq-runtime`.
+To use the deq circuit-level decoder with `qdk.simulation.run_qir`, install the latest versions of `deq` and `deq-runtime`.
 
 ```bash
-python -m pip install deq deq-runtime
+python -m pip install --upgrade deq deq-runtime
 ```
 
-The QDK tests the deq adapter with version 0.5.7 of `deq` and `deq-runtime`.
-
 > [!NOTE]
-> The `deq-runtime` package doesn't publish Windows Arm64 wheels. The deq adapter also requires Stim, which doesn't publish Linux Arm64 or Windows Arm64 wheels.
+> In version 0.9.0 and later, deq supports Windows Arm64 natively. For earlier versions, the `deq-runtime` package doesn't publish Windows Arm64 wheels. Earlier versions of the `deq` package also require Stim, which doesn't publish Linux Arm64 or Windows Arm64 wheels.
 
 ## Verify the installation
 
@@ -126,7 +124,7 @@ print("Code distance:", distance)
 assert distance.value == 2
 ```
 
-The program prints this result:
+The program prints this result.
 
 ```output
 Code distance: 2
@@ -145,7 +143,7 @@ protocol = ec.build_qodec(c4, strategy="bare-css/v1", strict=False)
 print(ec.audit(protocol))
 ```
 
-A correctly generated protocol prints an audit summary. A protocol that passes all checks prints:
+A correctly generated protocol prints an audit summary. A protocol that passes all checks prints this result.
 
 ```output
 audit: ok
